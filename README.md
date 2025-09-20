@@ -114,3 +114,126 @@ Esta é uma API RESTful desenvolvida com **Spring Boot** que simula um sistema d
 
 ### Post Recomendação
 <img width="1491" height="615" alt="image" src="https://github.com/user-attachments/assets/a33b0ba3-485c-411b-8045-4fbb915b9c0c" />
+
+## Arquitetura e Diagramas do Projeto
+
+### Diagrama de Arquitetura em Camadas
+
+```mermaid
+graph TD;
+    subgraph "Cliente"
+        A["Usuário via Postman"]
+    end
+
+    subgraph "Aplicação Spring Boot"
+        subgraph "Camada de Apresentação (API)"
+            B["Controllers (RestController)"];
+            F["Exception Handler (RestControllerAdvice)"];
+        end
+
+        subgraph "Camada de Negócio"
+            C["Services (Service)"];
+        end
+
+        subgraph "Camada de Acesso a Dados"
+            D["Repositories (Repository)"];
+        end
+    end
+
+    subgraph "Banco de Dados"
+        E[("MySQL Database (Flyway)")];
+    end
+
+    A --> B;
+    B --> C;
+    C --> D;
+    D --> E;
+    B -- Requisição Inválida --> F;
+```
+
+### Diagrama de Entidades (ER)
+
+```mermaid
+erDiagram
+    CLIENTE ||--o{ CARTEIRA_ATIVO : "possui"
+    ATIVO ||--o{ CARTEIRA_ATIVO : "compõe"
+
+    CLIENTE {
+        BIGINT id PK
+        VARCHAR nome
+        INT idade
+        NUMERIC liquidez_disponivel
+        VARCHAR perfil
+        VARCHAR objetivo
+    }
+
+    ATIVO {
+        BIGINT id PK
+        VARCHAR nome
+        VARCHAR risco
+    }
+
+    CARTEIRA_ATIVO {
+        BIGINT cliente_id FK
+        BIGINT ativo_id FK
+        DECIMAL valor_alocado
+        DATE data_aquisicao
+    }
+```
+
+### Diagrama de Casos de Uso e Endpoints
+
+```mermaid
+graph TD;
+    User["fa:fa-user Usuário da API"]
+
+    subgraph "Casos de Uso"
+        UC1("Gerenciar Clientes")
+        UC2("Gerenciar Ativos")
+        UC3("Obter Recomendação")
+    end
+
+    User --> UC1;
+    User --> UC2;
+    User --> UC3;
+
+    subgraph "Endpoints da API"
+        subgraph "Cliente Services"
+            E1["POST /api/cliente"]
+            E2["GET /api/cliente"]
+            E3["PUT /api/cliente/{id}"]
+            E4["DELETE /api/cliente/{id}"]
+        end
+        subgraph "Ativo Services"
+            E5["POST /api/ativos"]
+            E6["GET /api/ativos"]
+        end
+        subgraph "Recomendação Service"
+            E7["POST /api/recomendacoes"]
+        end
+    end
+
+    UC1 --> E1;
+    UC1 --> E2;
+    UC1 --> E3;
+    UC1 --> E4;
+    UC2 --> E5;
+    UC2 --> E6;
+    UC3 --> E7;
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
