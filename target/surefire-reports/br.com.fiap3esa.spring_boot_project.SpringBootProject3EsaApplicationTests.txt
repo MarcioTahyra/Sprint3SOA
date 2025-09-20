@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.com.fiap3esa.spring_boot_project.SpringBootProject3EsaApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.989 s -- in br.com.fiap3esa.spring_boot_project.SpringBootProject3EsaApplicationTests
